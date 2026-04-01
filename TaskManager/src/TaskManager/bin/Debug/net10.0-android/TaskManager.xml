@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TaskManager</name>
+    </assembly>
+    <members>
+        <member name="M:TaskManager.Data.SQLiteTaskRepository.MigrateAsync(SQLite.SQLiteAsyncConnection)">
+            <summary>
+            Добавляет недостающие колонки для обратной совместимости со старыми БД.
+            sqlite-net CreateTableAsync не добавляет колонки к существующим таблицам.
+            </summary>
+        </member>
+        <member name="T:TaskManager.Data.SyncTaskRepository">
+            <summary>
+            Репозиторий с синхронизацией: cloud-first с fallback на локальное хранилище.
+            Разрешение конфликтов: побеждает запись с более поздним UpdatedAt.
+            </summary>
+        </member>
+        <member name="T:TaskManager.Platforms.Android.Services.BiometricService">
+            <summary>
+            Android-реализация IBiometricService через нативный API Android.Hardware.Biometrics.
+            BiometricManager — API 29+, BiometricPrompt — API 28+.
+            На устройствах ниже API 28 возвращает false (недоступно).
+            </summary>
+        </member>
+        <member name="T:TaskManager.Platforms.Android.Services.NotificationService">
+            <summary>
+            Android-реализация INotificationService через NotificationManagerCompat + AlarmManager.
+            Требует разрешений: VIBRATE, POST_NOTIFICATIONS (Android 13+).
+            </summary>
+        </member>
+        <member name="T:TaskManager.Platforms.Android.Services.NotificationReceiver">
+            <summary>
+            BroadcastReceiver для показа запланированного уведомления при срабатывании AlarmManager.
+            </summary>
+        </member>
+        <member name="T:TaskManager.Services.CameraService">
+            <summary>
+            Кроссплатформенная реализация ICameraService через MAUI MediaPicker.Default.
+            На Android требует разрешение CAMERA + READ_MEDIA_IMAGES.
+            На Windows использует выбор файла (камера недоступна на десктопе).
+            </summary>
+        </member>
+        <member name="T:TaskManager.Services.IBiometricService">
+            <summary>
+            Сервис биометрической аутентификации.
+            Android: BiometricPrompt (AndroidX.Biometric).
+            Windows: UserConsentVerifier (Windows Hello).
+            </summary>
+        </member>
+        <member name="P:TaskManager.Services.IBiometricService.IsAvailable">
+            <summary>Поддерживает ли устройство биометрическую аутентификацию.</summary>
+        </member>
+        <member name="M:TaskManager.Services.IBiometricService.AuthenticateAsync(System.String)">
+            <summary>
+            Запросить биометрическую аутентификацию.
+            Возвращает true при успехе, false при отказе или ошибке.
+            </summary>
+        </member>
+        <member name="T:TaskManager.Services.ICameraService">
+            <summary>
+            Кроссплатформенный сервис для работы с камерой и галереей.
+            Реализация: Services/CameraService.cs через MediaPicker.Default.
+            </summary>
+        </member>
+        <member name="P:TaskManager.Services.ICameraService.IsCameraAvailable">
+            <summary>Доступна ли камера устройства.</summary>
+        </member>
+        <member name="M:TaskManager.Services.ICameraService.CapturePhotoAsync">
+            <summary>Сделать фото камерой. Возвращает локальный путь к файлу или null.</summary>
+        </member>
+        <member name="M:TaskManager.Services.ICameraService.PickPhotoAsync">
+            <summary>Выбрать фото из галереи. Возвращает локальный путь к файлу или null.</summary>
+        </member>
+        <member name="T:TaskManager.Services.ILocationService">
+            <summary>
+            Кроссплатформенный сервис для получения геолокации.
+            Реализация: Services/LocationService.cs через Geolocation.Default.
+            </summary>
+        </member>
+        <member name="M:TaskManager.Services.ILocationService.GetCurrentLocationAsync">
+            <summary>
+            Получить текущее местоположение устройства.
+            Возвращает null если разрешение не получено или геолокация недоступна.
+            </summary>
+        </member>
+        <member name="T:TaskManager.Services.LocationData">
+            <summary>Данные о местоположении.</summary>
+        </member>
+        <member name="M:TaskManager.Services.LocationData.#ctor(System.Double,System.Double,System.String)">
+            <summary>Данные о местоположении.</summary>
+        </member>
+        <member name="T:TaskManager.Services.INotificationService">
+            <summary>
+            Сервис для отправки и планирования локальных уведомлений.
+            Платформенные реализации: Platforms/Android, Platforms/Windows.
+            </summary>
+        </member>
+        <member name="M:TaskManager.Services.INotificationService.ShowInstantNotificationAsync(System.String,System.String)">
+            <summary>Показать уведомление немедленно.</summary>
+        </member>
+        <member name="M:TaskManager.Services.INotificationService.ScheduleNotificationAsync(System.Int32,System.String,System.String,System.DateTime)">
+            <summary>Запланировать уведомление на указанное время.</summary>
+        </member>
+        <member name="M:TaskManager.Services.INotificationService.CancelNotificationAsync(System.Int32)">
+            <summary>Отменить запланированное уведомление.</summary>
+        </member>
+        <member name="T:TaskManager.Services.LocationService">
+            <summary>
+            Кроссплатформенная реализация ILocationService через MAUI Geolocation.Default.
+            На Android требует разрешения ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION.
+            На Windows использует встроенную геолокацию (может потребовать разрешение).
+            </summary>
+        </member>
+        <member name="P:TaskManager.ViewModels.TaskDetailViewModel.WasSaved">
+            <summary>Была ли задача уже сохранена через OnSave.</summary>
+        </member>
+        <member name="T:TaskManager.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

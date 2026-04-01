@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyFinanceApp.Pages.AddTransactionPage"
+             Title="Новая операция">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <Border Style="{StaticResource CardFrameStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Добавление транзакции" Style="{StaticResource SectionTitleStyle}" />
+                    <Label Text="{Binding PageHint}" TextColor="{StaticResource TextSecondaryColor}" />
+
+                    <Entry x:Name="DescriptionEntry" Placeholder="Описание" />
+                    <Entry x:Name="AmountEntry" Placeholder="Сумма" Keyboard="Numeric" />
+                    <Picker x:Name="CategoryPicker" Title="Категория" ItemDisplayBinding="{Binding DisplayName}" />
+                    <DatePicker x:Name="TransactionDatePicker" />
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Text="Доход" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="IncomeSwitch" HorizontalOptions="Start" />
+                    </Grid>
+
+                    <Button Text="Сохранить" Clicked="OnSaveClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

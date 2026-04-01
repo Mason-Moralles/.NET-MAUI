@@ -1,0 +1,111 @@
+КТ-6. Платформенные возможности
+Зачем это учить?
+Чтобы научиться использовать уникальные функции каждой платформы (Android/iOS, Windows) в кроссплатформенном приложении.
+Как это учить?
+Через практическую реализацию.
+
+Задание «КТ-6 Интеграция платформенных возможностей в приложение задач»
+Расширить приложение, добавив уникальные функции для каждой платформы, используя специфичные API.
+Рекомендации: 
+1. Определите, какие функции добавить: уведомления, камера, геолокация, сенсоры
+2. Создание общих интерфейсов
+INotificationService - для показа уведомлений
+ICameraService - для работы с камерой
+ILocationService - для получения геолокации
+IBiometricService - для биометрической аутентификации
+3. Реализация для Android
+Настройка каналов уведомлений
+Реализация службы фоновых уведомлений
+Интеграция с сканером отпечатков пальцев
+4. Реализация для iOS
+Настройка разрешений для уведомлений
+Интеграция с Face ID/Touch ID
+Использование CoreLocation для точной геолокации
+5. Реализация для Windows
+Интеграция с системой уведомлений Windows
+Использование Windows Hello для аутентификации
+Работа с геолокацией через Windows.Devices.Geolocation
+6. Интеграция в приложение
+Добавление прикрепления фото к задаче через камеру
+Показ уведомлений о просроченных задачах
+Добавление местоположения к задаче
+Защита приложения биометрической аутентификацией
+Требования к реализации:
+✅ Созданы общие интерфейсы для сервисов
+✅ Реализованы платформенно-специфичные сервисы для 2 платформ
+✅ Интегрированы минимум 1 платформенная возможность
+✅ Корректно обрабатываются разрешения и ошибки
+
+Помощь
+
+Общий интерфейс:
+public interface INotificationService
+{
+    Task ShowNotificationAsync(string title, string message);
+    Task ScheduleNotificationAsync(string title, string message, DateTime notifyTime);
+}
+
+Реализация для Android:
+
+public partial class AndroidNotificationService : INotificationService
+{
+    public async Task ShowNotificationAsync(string title, string message)
+    {
+        // Код для создания уведомления на Android
+        if (OperatingSystem.IsAndroid())
+        {
+            // Реализация через Android Notification Manager
+        }
+    }
+}
+
+Реализация для Android:
+public partial class iOSNotificationService : INotificationService
+{
+    public async Task ShowNotificationAsync(string title, string message)
+    {
+        // Код для создания уведомления на iOS
+        if (OperatingSystem.IsIOS())
+        {
+            // Реализация через UNUserNotificationCenter
+        }
+    }
+}
+
+Интеграция в ViewModel:
+public class TaskDetailViewModel : BaseViewModel
+{
+    private readonly INotificationService _notificationService;
+    private readonly ICameraService _cameraService;
+    
+    public ICommand TakePhotoCommand => new Command(async () => await TakePhotoAsync());
+    public ICommand SetReminderCommand => new Command(async () => await SetReminderAsync());
+    
+    private async Task TakePhotoAsync()
+    {
+        var photo = await _cameraService.TakePhotoAsync();
+        if (photo != null)
+        {
+            CurrentTask.PhotoPath = photo;
+        }
+    }
+    
+    private async Task SetReminderAsync()
+    {
+        await _notificationService.ScheduleNotificationAsync(
+            "Напоминание о задаче", 
+            CurrentTask.Title, 
+            CurrentTask.DueDate);
+    }
+}
+
+Регистрация в DI:
+builder.Services.AddSingleton<INotificationService>(provider =>
+{
+    if (OperatingSystem.IsAndroid())
+        return new AndroidNotificationService();
+    else if (OperatingSystem.IsIOS())
+        return new iOSNotificationService();
+    else
+        return new MockNotificationService();
+});

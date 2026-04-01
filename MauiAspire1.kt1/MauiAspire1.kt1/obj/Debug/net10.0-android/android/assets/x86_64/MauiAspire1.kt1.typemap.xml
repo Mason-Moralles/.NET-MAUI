@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="MauiAspire1.kt1" mvid="d80a1ed92c3842a59ce758e90879d6b2">
+  <java-to-managed>
+    <entry java-name="crc6411a31167db9391f4/MainActivity" managed-name="MyFinanceApp.MainActivity, MauiAspire1.kt1" managed-type-token-id="33554441" />
+    <entry java-name="crc6411a31167db9391f4/MainApplication" managed-name="MyFinanceApp.MainApplication, MauiAspire1.kt1" managed-type-token-id="33554442" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc6411a31167db9391f4/MainActivity" managed-name="MyFinanceApp.MainActivity, MauiAspire1.kt1" managed-type-token-id="33554441" />
+    <entry java-name="crc6411a31167db9391f4/MainApplication" managed-name="MyFinanceApp.MainApplication, MauiAspire1.kt1" managed-type-token-id="33554442" />
+  </managed-to-java>
+</api>

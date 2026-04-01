@@ -1,0 +1,16 @@
+<api type="debug" assembly-name="TaskManager" mvid="f0f5ae831ab94801ad15686cc58e1442">
+  <java-to-managed>
+    <entry java-name="crc64addee25fb5c22997/MainActivity" managed-name="TaskManager.MainActivity, TaskManager" managed-type-token-id="33554440" />
+    <entry java-name="crc64addee25fb5c22997/MainApplication" managed-name="TaskManager.MainApplication, TaskManager" managed-type-token-id="33554441" />
+    <entry java-name="crc644f03fb5b10884187/BiometricService_CancelClickListener" managed-name="TaskManager.Platforms.Android.Services.BiometricService+CancelClickListener, TaskManager" managed-type-token-id="33554507" />
+    <entry java-name="crc644f03fb5b10884187/BiometricService_BiometricAuthCallback" managed-name="TaskManager.Platforms.Android.Services.BiometricService+BiometricAuthCallback, TaskManager" managed-type-token-id="33554508" />
+    <entry java-name="crc644f03fb5b10884187/NotificationReceiver" managed-name="TaskManager.Platforms.Android.Services.NotificationReceiver, TaskManager" managed-type-token-id="33554462" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc64addee25fb5c22997/MainActivity" managed-name="TaskManager.MainActivity, TaskManager" managed-type-token-id="33554440" />
+    <entry java-name="crc64addee25fb5c22997/MainApplication" managed-name="TaskManager.MainApplication, TaskManager" managed-type-token-id="33554441" />
+    <entry java-name="crc644f03fb5b10884187/BiometricService_CancelClickListener" managed-name="TaskManager.Platforms.Android.Services.BiometricService+CancelClickListener, TaskManager" managed-type-token-id="33554507" />
+    <entry java-name="crc644f03fb5b10884187/BiometricService_BiometricAuthCallback" managed-name="TaskManager.Platforms.Android.Services.BiometricService+BiometricAuthCallback, TaskManager" managed-type-token-id="33554508" />
+    <entry java-name="crc644f03fb5b10884187/NotificationReceiver" managed-name="TaskManager.Platforms.Android.Services.NotificationReceiver, TaskManager" managed-type-token-id="33554462" />
+  </managed-to-java>
+</api>

@@ -1,0 +1,100 @@
+Зачем это учить?
+Чтобы научиться правильно организовывать данные и взаимодействие между экранами в архитектуре MVVM.
+Как это учить?
+Через создание двух связанных страниц со списком элементов и детальной информацией, используя паттерн MVVM.
+
+Задание «Реализация списка задач с детальным просмотром»
+Создать приложение для управления задачами с использованием MVVM, включая список задач и страницу деталей.
+
+Рекомендации:
+1. Создание моделей данных
+Создайте класс 
+Id
+Title
+Description
+DueDate
+IsCompleted
+Priority
+2. Реализация базового ViewModel
+Создайте BaseViewModel с реализацией INotifyPropertyChanged
+Добавьте методы для уведомления об изменении свойств
+3. Создание TaskListViewModel
+Свойство ObservableCollection<TaskItem> Tasks для хранения списка
+Свойство TaskItem SelectedTask для выбранной задачи
+Команда LoadTasksCommand для загрузки данных
+Команда SelectTaskCommand для выбора задачи и перехода к деталям
+4. Создание TaskDetailViewModel
+Свойство TaskItem CurrentTask для отображаемой задачи
+Команды для изменения статуса, редактирования, удаления
+5. Реализация страницы списка задач (TaskListPage)
+Используйте CollectionView для отображения списка
+Настройте DataTemplate для красивого отображения каждой задачи
+Реализуйте выбор элемента и переход к детальной странице
+Добавьте поиск и фильтрацию по статусу выполнения
+6. Реализация страницы деталей (TaskDetailPage)
+Отображение всех свойств выбранной задачи
+Кнопки для изменения статуса выполнения
+Возможность редактирования названия и описания
+Кнопка "Назад" для возврата к списку
+7. Настройка навигации между страницами
+Регистрация ViewModel в MauiProgram
+Настройка BindingContext для обеих страниц
+Передача выбранной задачи между страницами через параметры навигации
+Требования к реализации:
+✅ Реализованы все модели данных и ViewModel
+✅ Корректно работает INotifyPropertyChanged
+✅ Использованы ICommand для всех пользовательских действий
+✅ CollectionView правильно отображает список задач
+✅ Реализован переход между страницами с передачей данных
+✅ Детальная страница отображает и позволяет редактировать данные
+✅ Изменения на детальной странице отражаются в списке
+Топ советы:
+Сначала проектируйте ViewModel - продумайте какие свойства и команды понадобятся
+Тестируйте каждую команду отдельно перед интеграцией в UI
+Не забывайте про асинхронность в командах загрузки данных
+
+Помощь
+
+BaseViewModel:
+public abstract class BaseViewModel : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+}
+
+TaskListViewModel:
+public class TaskListViewModel : BaseViewModel
+{
+    private ObservableCollection<TaskItem> _tasks;
+    private TaskItem _selectedTask;
+
+    public ObservableCollection<TaskItem> Tasks
+    {
+        get => _tasks;
+        set
+        {
+            _tasks = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ICommand SelectTaskCommand { get; }
+    public ICommand LoadTasksCommand { get; }
+}
+
+DataTemplate в XAML:
+<CollectionView ItemsSource="{Binding Tasks}">
+    <CollectionView.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="10">
+                <Label Text="{Binding Title}" FontSize="16"/>
+                <Label Text="{Binding DueDate, StringFormat='{0:dd.MM.yyyy}'}" 
+                       HorizontalOptions="End"/>
+            </Grid>
+        </DataTemplate>
+    </CollectionView.ItemTemplate>
+</CollectionView>

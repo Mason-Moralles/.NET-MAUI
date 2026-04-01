@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MyFinanceApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MyFinanceApp"
+    xmlns:pages="clr-namespace:MyFinanceApp.Pages"
+    FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="Главная"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="main" />
+        <ShellContent
+            Title="Категории"
+            ContentTemplate="{DataTemplate pages:CategoriesPage}"
+            Route="categories" />
+        <ShellContent
+            Title="Отчёты"
+            ContentTemplate="{DataTemplate pages:ReportsPage}"
+            Route="reports" />
+    </TabBar>
+</Shell>

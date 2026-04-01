@@ -1,0 +1,152 @@
+КТ-5. Работа с API и сетью
+Зачем это учить?
+Чтобы научиться взаимодействовать с внешними сервисами, получать и отправлять данные через интернет в мобильных приложениях.
+Как это учить?
+Через практическую реализацию клиента для REST API с обработкой сетевых запросов, ошибок и состояний загрузки.
+
+Задание «КТ-5 Интеграция с облачным API для приложения задач»
+Добавить синхронизацию задач с облачным сервисом, создав полноценного REST API клиента.
+
+
+
+Рекомендации:
+
+1. Выберите публичное API (например, JSONPlaceholder или собственное mock API)
+
+2. Создание моделей для API
+
+Создайте DTO (Data Transfer Object) классы для запросов и ответов
+
+Настройте сериализацию/десериализация JSON
+
+Добавьте обработку несоответствий между локальной и облачной моделями
+
+3. Реализация API клиента
+
+Создайте интерфейс ITaskApiService
+
+Реализуйте класс TaskApiService с использованием HttpClient
+
+Настройте базовый URL, таймауты, заголовки
+
+4. Интеграция с репозиторием
+
+Создайте SyncTaskRepository который объединяет локальное и облачное хранение
+
+Реализуйте стратегию синхронизации (приоритет облака или локальных данных)
+
+Добавьте обработку конфликтов данных
+
+
+Требования к реализации:
+
+✅ Реализован полнофункциональный API клиент с CRUD операциями
+
+✅ Настроена корректная обработка JSON
+
+✅ Реализована синхронизация между локальным и облачным хранилищем
+
+✅ Добавлены состояния загрузки и обработка ошибок
+
+✅ Обработаны основные сетевые ошибки с retry-логикой
+
+Помощь
+
+Примерная модель для API:
+public class TaskApiModel
+{
+    [JsonPropertyName("id")]
+    public int Id { get; set; }
+    
+    [JsonPropertyName("title")]
+    public string Title { get; set; }
+    
+    [JsonPropertyName("completed")]
+    public bool IsCompleted { get; set; }
+}
+
+Примерный API сервис:
+public class TaskApiService : ITaskApiService
+{
+    private readonly HttpClient _httpClient;
+    
+    public TaskApiService(HttpClient httpClient)
+    {
+        _httpClient = httpClient;
+        _httpClient.BaseAddress = new Uri("https://api.example.com/");
+        _httpClient.Timeout = TimeSpan.FromSeconds(30);
+    }
+    
+    public async Task<List<TaskApiModel>> GetTasksAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync("tasks");
+            response.EnsureSuccessStatusCode();
+            
+            var content = await response.Content.ReadAsStringAsync();
+            return JsonSerializer.Deserialize<List<TaskApiModel>>(content);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new ApiException("Ошибка сети", ex);
+        }
+    }
+}
+
+Примерный репозиторий с синхронизацией:
+public class SyncTaskRepository : ITaskRepository
+{
+    private readonly ITaskRepository _localRepository;
+    private readonly ITaskApiService _apiService;
+    
+    public async Task<List<TaskItem>> GetAllTasksAsync()
+    {
+        // Сначала пробуем получить из API
+        try
+        {
+            var apiTasks = await _apiService.GetTasksAsync();
+            await _localRepository.SaveTasksAsync(apiTasks);
+            return apiTasks;
+        }
+        catch (ApiException)
+        {
+            // Fallback на локальные данные
+            return await _localRepository.GetAllTasksAsync();
+        }
+    }
+}
+
+Примерный ViewModel с состояниями:
+public class TaskListViewModel : BaseViewModel
+{
+    private bool _isLoading;
+    public bool IsLoading
+    {
+        get => _isLoading;
+        set => SetProperty(ref _isLoading, value);
+    }
+    
+    public ICommand RefreshCommand => new Command(async () => await LoadTasksAsync());
+    
+    private async Task LoadTasksAsync()
+    {
+        IsLoading = true;
+        try
+        {
+            Tasks = new ObservableCollection<TaskItem>(await _repository.GetAllTasksAsync());
+        }
+        catch (Exception ex)
+        {
+            // Показать ошибку пользователю
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}
+
+Удобные NuGet пакеты:
+
+Microsoft.Extensions.HttpPollyMicrosoft.Extensions.Http.Polly

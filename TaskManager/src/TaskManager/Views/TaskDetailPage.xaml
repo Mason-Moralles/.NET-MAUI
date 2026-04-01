@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaskManager.Views.TaskDetailPage"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <!-- КТ-5: Обёртка Grid для overlay ActivityIndicator при сохранении -->
+    <Grid>
+
+        <ScrollView Padding="16">
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Название -->
+                <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{StaticResource CardBg}" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Название" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding TaskTitle}"
+                               Placeholder="Введите название задачи"
+                               FontSize="16"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}"
+                               BackgroundColor="{StaticResource InputBg}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Описание -->
+                <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{StaticResource CardBg}" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Описание" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Editor Text="{Binding TaskDescription}"
+                                Placeholder="Введите описание"
+                                HeightRequest="100"
+                                FontSize="14"
+                                TextColor="{StaticResource TextPrimary}"
+                                PlaceholderColor="{StaticResource TextSecondary}"
+                                BackgroundColor="{StaticResource InputBg}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Дата -->
+                <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{StaticResource CardBg}" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Срок выполнения" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <DatePicker Date="{Binding TaskDueDate}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    BackgroundColor="{StaticResource InputBg}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Приоритет -->
+                <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{StaticResource CardBg}" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Приоритет" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                        <Picker SelectedIndex="{Binding SelectedPriorityIndex}"
+                                TextColor="{StaticResource TextPrimary}"
+                                TitleColor="{StaticResource TextSecondary}"
+                                BackgroundColor="{StaticResource InputBg}">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Низкий</x:String>
+                                    <x:String>Средний</x:String>
+                                    <x:String>Высокий</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Статус -->
+                <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{StaticResource CardBg}" Padding="16">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="Выполнена" FontSize="16" TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding TaskIsCompleted}" OnColor="{StaticResource AccentGreen}" />
+                    </Grid>
+                </Border>
+
+                <!-- КТ-6: Платформенные возможности -->
+                <Border StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{StaticResource CardBg}" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Платформенные возможности"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextSecondary}" />
+
+                        <!-- Камера -->
+                        <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="8">
+                            <Label Text="Фото к задаче"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   VerticalOptions="Center" />
+                            <Button Grid.Column="1"
+                                    Text="📷"
+                                    BackgroundColor="{StaticResource AccentBlue}"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    FontSize="16"
+                                    HeightRequest="40" WidthRequest="44"
+                                    Padding="0"
+                                    Command="{Binding TakePhotoCommand}"
+                                    ToolTipProperties.Text="Сфотографировать" />
+                            <Button Grid.Column="2"
+                                    Text="🖼"
+                                    BackgroundColor="{StaticResource ItemBg}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    CornerRadius="8"
+                                    FontSize="16"
+                                    HeightRequest="40" WidthRequest="44"
+                                    Padding="0"
+                                    Command="{Binding PickPhotoCommand}"
+                                    ToolTipProperties.Text="Из галереи" />
+                        </Grid>
+
+                        <!-- Прикреплённое фото -->
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="{StaticResource AccentBlue}"
+                                IsVisible="{Binding HasPhoto}"
+                                HeightRequest="160">
+                            <Image Source="{Binding PhotoPath}"
+                                   Aspect="AspectFill" />
+                        </Border>
+
+                        <!-- Геолокация -->
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                            <Label Text="{Binding LocationDisplayText}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="TailTruncation" />
+                            <Button Grid.Column="1"
+                                    Text="📍"
+                                    BackgroundColor="{StaticResource AccentGreen}"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    FontSize="16"
+                                    HeightRequest="40" WidthRequest="44"
+                                    Padding="0"
+                                    Command="{Binding GetLocationCommand}"
+                                    ToolTipProperties.Text="Получить местоположение" />
+                        </Grid>
+
+                        <!-- Напоминание -->
+                        <Button Text="🔔 Напомнить о задаче"
+                                BackgroundColor="{StaticResource ItemBg}"
+                                TextColor="{StaticResource AccentBlue}"
+                                CornerRadius="8"
+                                HeightRequest="40"
+                                FontSize="14"
+                                Command="{Binding SetReminderCommand}" />
+
+                        <!-- Биометрическая аутентификация -->
+                        <Button Text="🔐 Биометрическая проверка"
+                                BackgroundColor="{StaticResource ItemBg}"
+                                TextColor="{StaticResource TextPrimary}"
+                                CornerRadius="8"
+                                HeightRequest="40"
+                                FontSize="14"
+                                Command="{Binding BiometricAuthCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Кнопки -->
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                    <Button Text="← Назад"
+                            BackgroundColor="{StaticResource ItemBg}"
+                            TextColor="{StaticResource TextPrimary}"
+                            CornerRadius="12"
+                            Command="{Binding GoBackCommand}" />
+                    <Button Grid.Column="1"
+                            Text="💾 Сохранить"
+                            BackgroundColor="{StaticResource AccentGreen}"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding SaveCommand}" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- КТ-5: ActivityIndicator overlay при IsBusy -->
+        <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#80000000">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12">
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   Color="{StaticResource AccentBlue}"
+                                   HeightRequest="48" WidthRequest="48" />
+                <Label Text="Сохранение..."
+                       TextColor="White"
+                       FontSize="16"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

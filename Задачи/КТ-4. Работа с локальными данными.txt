@@ -1,0 +1,84 @@
+Зачем это учить?
+Чтобы научиться сохранять данные приложения локально на устройстве и обеспечивать их сохранность между запусками приложения.
+Как это учить?
+Выполнить задание.
+
+Задание «Реализация локального хранилища для приложения задач»
+Добавить сохранение данных в приложение из КТ-3, используя различные методы локального хранения.
+Рекомендации:
+1. Настройка репозитория данных
+Создайте интерфейс ITaskRepository
+Определите методы: GetAllTasks(), GetTaskById(), SaveTask(), DeleteTask()
+2. Реализация хранения в SQLite
+Настройте подключение к базе данных
+Добавьте миграции для обновления схемы базы
+3. Интеграция репозитория в ViewModel
+Зарегистрируйте репозиторий в DI-контейнере (MauiProgram.cs)
+Реализуйте загрузку данных при инициализации ViewModel
+5. Реализация операций с данными
+Добавьте методы создания, редактирования, удаления задач
+Реализуйте автоматическое сохранение при изменении задач
+Добавьте обработку ошибок при операциях с базой
+6. Создание сервиса для работы с файлами
+Реализуйте экспорт задач в CSV файл
+Добавьте импорт задач из CSV
+Сохраняйте файлы в папку приложения
+Требования к реализации:
+✅ Реализован интерфейс репозитория и минимум одна его реализация
+✅ Настроена SQLite база данных с миграциями
+✅ Данные сохраняются между запусками приложения
+✅ Реализованы все CRUD операции
+✅ Добавлен экспорт/импорт данных
+✅ Обработаны основные ошибки при работе с данными
+
+Помощь
+Пример интерфейса репозитория:
+public interface ITaskRepository
+{
+    Task<List<TaskItem>> GetAllTasksAsync();
+    Task<TaskItem> GetTaskByIdAsync(int id);
+    Task SaveTaskAsync(TaskItem task);
+    Task DeleteTaskAsync(TaskItem task);
+}
+
+SQLite реализация:
+public class SQLiteTaskRepository : ITaskRepository
+{
+    private SQLiteAsyncConnection _database;
+
+    public SQLiteTaskRepository()
+    {
+        _database = new SQLiteAsyncConnection(Constants.DatabasePath);
+        _database.CreateTableAsync<TaskItem>().Wait();
+    }
+
+    public async Task<List<TaskItem>> GetAllTasksAsync()
+    {
+        return await _database.Table<TaskItem>().ToListAsync();
+    }
+}
+
+Интеграция в ViewModel:
+public class TaskListViewModel : BaseViewModel
+{
+    private readonly ITaskRepository _taskRepository;
+
+    public TaskListViewModel(ITaskRepository taskRepository)
+    {
+        _taskRepository = taskRepository;
+        LoadTasksCommand = new Command(async () => await LoadTasks());
+    }
+
+    private async Task LoadTasks()
+    {
+        var tasks = await _taskRepository.GetAllTasksAsync();
+        Tasks = new ObservableCollection<TaskItem>(tasks);
+    }
+}
+
+Регистрация в DI:
+builder.Services.AddSingleton<ITaskRepository, SQLiteTaskRepository>();
+
+Необходимые NuGet пакеты:
+sqlite-net-pcl
+Microsoft.Extensions.DependencyInjection

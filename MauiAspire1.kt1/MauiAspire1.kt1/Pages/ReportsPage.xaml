@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyFinanceApp.Pages.ReportsPage"
+             Title="Отчёты">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16" MaximumWidthRequest="820" HorizontalOptions="Center">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <Border Grid.Column="0" Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout>
+                        <Label Text="Доходы" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="{Binding TotalIncomeText}" TextColor="{StaticResource IncomeColor}" FontSize="24" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout>
+                        <Label Text="Расходы" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="{Binding TotalExpenseText}" TextColor="{StaticResource ExpenseColor}" FontSize="24" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout>
+                        <Label Text="Баланс" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="{Binding BalanceText}" TextColor="{StaticResource PrimaryDarkColor}" FontSize="24" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardFrameStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Статистика по категориям" Style="{StaticResource SectionTitleStyle}" />
+                    <CollectionView ItemsSource="{Binding CategorySummaries}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                                    <Label Text="{Binding CategoryName}" />
+                                    <Label Grid.Column="1" Text="{Binding TotalText}" FontAttributes="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

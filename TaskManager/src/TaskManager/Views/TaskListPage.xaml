@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TaskManager.ViewModels"
+             x:Class="TaskManager.Views.TaskListPage"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="16" RowSpacing="12">
+
+        <!-- Поиск -->
+        <SearchBar Grid.Row="0"
+                   Placeholder="Поиск задач..."
+                   Text="{Binding SearchText}"
+                   TextColor="{StaticResource TextPrimary}"
+                   PlaceholderColor="{StaticResource TextSecondary}"
+                   BackgroundColor="{StaticResource SearchBg}" />
+
+        <!-- Панель фильтров + кнопки -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto, Auto, Auto, Auto, Auto" ColumnSpacing="6">
+            <Label Text="{Binding Tasks.Count, StringFormat='Задач: {0}'}"
+                   FontSize="14" TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
+
+            <Button Grid.Column="1"
+                    Text="🗑️"
+                    BackgroundColor="{StaticResource CardBg}"
+                    TextColor="{StaticResource AccentRed}"
+                    FontSize="14"
+                    CornerRadius="8"
+                    HeightRequest="36" WidthRequest="40"
+                    Padding="0"
+                    Command="{Binding DeleteAllTasksCommand}" />
+
+            <Button Grid.Column="2"
+                    Text="📤"
+                    BackgroundColor="{StaticResource CardBg}"
+                    TextColor="{StaticResource AccentBlue}"
+                    FontSize="14"
+                    CornerRadius="8"
+                    HeightRequest="36" WidthRequest="40"
+                    Padding="0"
+                    Command="{Binding ExportCsvCommand}" />
+
+            <Button Grid.Column="3"
+                    Text="📥"
+                    BackgroundColor="{StaticResource CardBg}"
+                    TextColor="{StaticResource AccentBlue}"
+                    FontSize="14"
+                    CornerRadius="8"
+                    HeightRequest="36" WidthRequest="40"
+                    Padding="0"
+                    Command="{Binding ImportCsvCommand}" />
+
+            <Button Grid.Column="4"
+                    Text="Фильтр"
+                    BackgroundColor="{StaticResource CardBg}"
+                    TextColor="{StaticResource AccentBlue}"
+                    FontSize="12"
+                    CornerRadius="8"
+                    HeightRequest="36"
+                    Command="{Binding ToggleFilterCommand}" />
+
+            <Button Grid.Column="5"
+                    Text="+ Новая"
+                    BackgroundColor="{StaticResource AccentGreen}"
+                    TextColor="White"
+                    FontSize="12"
+                    CornerRadius="8"
+                    HeightRequest="36"
+                    Command="{Binding AddTaskCommand}" />
+        </Grid>
+
+        <!-- Индикатор загрузки -->
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource AccentBlue}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+
+        <!-- Список задач -->
+        <CollectionView Grid.Row="2"
+                        IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                        ItemsSource="{Binding Tasks}"
+                        SelectedItem="{Binding SelectedTask, Mode=TwoWay}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Выполнено"
+                                           BackgroundColor="{StaticResource AccentGreen}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaskListViewModel}}, Path=CompleteTaskCommand}"
+                                           CommandParameter="{Binding}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent"
+                                Padding="12"
+                                Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+
+                                <!-- Статус -->
+                                <Label Text="{Binding StatusIcon}"
+                                       FontSize="24"
+                                       VerticalOptions="Center" />
+
+                                <!-- Заголовок + описание + дата -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Title}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           TextDecorations="{Binding IsCompleted, Converter={StaticResource CompletedToStrikethrough}}" />
+                                    <Label Text="{Binding Description}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="1" />
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding FormattedDate}"
+                                               FontSize="11"
+                                               TextColor="{Binding IsOverdue, Converter={StaticResource OverdueToColor}}" />
+                                        <Label Text="{Binding PriorityDisplay}"
+                                               FontSize="11"
+                                               TextColor="{StaticResource TextSecondary}" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Стрелка -->
+                                <Label Grid.Column="2" Text="›" FontSize="24"
+                                       TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Label Text="📋" FontSize="48" HorizontalOptions="Center" />
+                    <Label Text="Нет задач" FontSize="18" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

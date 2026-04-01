@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyFinanceApp.MainPage"
+             Title="Мои финансы">
+    <ScrollView>
+        <Grid Padding="16"
+              RowSpacing="16"
+              RowDefinitions="Auto,*,Auto"
+              MaximumWidthRequest="900"
+              HorizontalOptions="Center">
+            <Border Grid.Row="0" Style="{StaticResource CardFrameStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Мои финансы"
+                           FontSize="30"
+                           FontAttributes="Bold" />
+                    <Label Text="Текущий баланс"
+                           TextColor="{StaticResource TextSecondaryColor}" />
+                    <Label Text="{Binding BalanceText}"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkColor}" />
+                    <ProgressBar Progress="{Binding SavingsProgress}"
+                                 ProgressColor="{StaticResource AccentColor}"
+                                 BackgroundColor="{StaticResource BorderColor}" />
+                    <Label Text="{Binding ProgressText}"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondaryColor}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="10">
+                <Label Text="Последние операции" Style="{StaticResource SectionTitleStyle}" />
+                <Border Grid.Row="1" Style="{StaticResource CardFrameStyle}">
+                    <CollectionView ItemsSource="{Binding Transactions}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="52,*,Auto"
+                                      Padding="0,10"
+                                      ColumnSpacing="12">
+                                    <Border Grid.Column="0"
+                                            BackgroundColor="#E8F5F1"
+                                            StrokeThickness="0"
+                                            HeightRequest="44"
+                                            WidthRequest="44"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            StrokeShape="RoundRectangle 22">
+                                        <Label Text="{Binding CategoryIcon}"
+                                               FontSize="22"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               HorizontalTextAlignment="Center"
+                                               VerticalTextAlignment="Center" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="{Binding Description}"
+                                               FontAttributes="Bold" />
+                                         <Label Text="{Binding CategoryName}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource TextSecondaryColor}" />
+                                        <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondaryColor}" />
+                                    </VerticalStackLayout>
+
+                                    <Label Grid.Column="2"
+                                           Text="{Binding SignedAmount}"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource IncomeColor}" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsIncome}" Value="False">
+                                                <Setter Property="TextColor" Value="{StaticResource ExpenseColor}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Доход"
+                        Clicked="OnIncomeClicked" />
+                <Button Grid.Column="1"
+                        Text="Расход"
+                        BackgroundColor="{StaticResource ExpenseColor}"
+                        Clicked="OnExpenseClicked" />
+                <Button Grid.Column="2"
+                        Text="Отчёты"
+                        BackgroundColor="{StaticResource PrimaryDarkColor}"
+                        Clicked="OnReportsClicked" />
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

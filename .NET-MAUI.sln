@@ -1,0 +1,44 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FinanceTracker", "FinanceTracker", "{F648FB4C-4BB4-20E1-10E6-7546D4E9430D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TaskManager", "TaskManager", "{C4E20E89-6699-AE3E-92AC-6B70F16B2D39}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{39ED6518-639F-4A11-0A61-5DD7992FF634}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyFinanceApp", "FinanceTracker\src\MyFinanceApp\MyFinanceApp.csproj", "{1D0A7F92-9B04-0C3D-1519-785019CEC06E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E03BB946-8EE9-9FA8-7DA0-9C04A5DA126E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager", "TaskManager\src\TaskManager\TaskManager.csproj", "{0D61C323-1AA4-BDF9-AB77-CCA7A10CD431}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1D0A7F92-9B04-0C3D-1519-785019CEC06E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D0A7F92-9B04-0C3D-1519-785019CEC06E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D0A7F92-9B04-0C3D-1519-785019CEC06E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D0A7F92-9B04-0C3D-1519-785019CEC06E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D61C323-1AA4-BDF9-AB77-CCA7A10CD431}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D61C323-1AA4-BDF9-AB77-CCA7A10CD431}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D61C323-1AA4-BDF9-AB77-CCA7A10CD431}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D61C323-1AA4-BDF9-AB77-CCA7A10CD431}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{39ED6518-639F-4A11-0A61-5DD7992FF634} = {F648FB4C-4BB4-20E1-10E6-7546D4E9430D}
+		{1D0A7F92-9B04-0C3D-1519-785019CEC06E} = {39ED6518-639F-4A11-0A61-5DD7992FF634}
+		{E03BB946-8EE9-9FA8-7DA0-9C04A5DA126E} = {C4E20E89-6699-AE3E-92AC-6B70F16B2D39}
+		{0D61C323-1AA4-BDF9-AB77-CCA7A10CD431} = {E03BB946-8EE9-9FA8-7DA0-9C04A5DA126E}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0B483BC9-9E60-4772-9B2F-00B751FCD524}
+	EndGlobalSection
+EndGlobal

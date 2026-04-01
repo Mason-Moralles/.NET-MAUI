@@ -1,0 +1,46 @@
+<api>
+  <jcw-types>
+    <type name="MainActivity" package="crc64addee25fb5c22997" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiAppCompatActivity" partial_assembly_qualified_name="TaskManager.MainActivity, TaskManager">
+      <constructors>
+        <constructor name="MainActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="MainActivity" method="n_.ctor:(I)V:" jni_signature="(I)V" managed_parameters="System.Int32, System.Private.CoreLib" params="int p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+    </type>
+    <type name="MainApplication" package="crc64addee25fb5c22997" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiApplication" is_application="True" partial_assembly_qualified_name="TaskManager.MainApplication, TaskManager" application_constructor="MainApplication" />
+    <type name="BiometricService_CancelClickListener" package="crc644f03fb5b10884187" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="java.lang.Object" partial_assembly_qualified_name="TaskManager.Platforms.Android.Services.BiometricService+CancelClickListener, TaskManager">
+      <implemented_interfaces>
+        <interface name="android.content.DialogInterface.OnClickListener" />
+      </implemented_interfaces>
+      <constructors>
+        <constructor name="BiometricService_CancelClickListener" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onClick" method="n_onClick:(Landroid/content/DialogInterface;I)V:GetOnClick_Landroid_content_DialogInterface_IHandler:Android.Content.IDialogInterfaceOnClickListenerInvoker, Mono.Android, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" jni_signature="(Landroid/content/DialogInterface;I)V" params="android.content.DialogInterface p0, int p1" retval="void" is_dynamically_registered="True" super_call="p0, p1" activate_call="p0, p1" />
+      </methods>
+    </type>
+    <type name="BiometricService_BiometricAuthCallback" package="crc644f03fb5b10884187" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="android.hardware.biometrics.BiometricPrompt.AuthenticationCallback" partial_assembly_qualified_name="TaskManager.Platforms.Android.Services.BiometricService+BiometricAuthCallback, TaskManager">
+      <constructors>
+        <constructor name="BiometricService_BiometricAuthCallback" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onAuthenticationSucceeded" method="n_onAuthenticationSucceeded:(Landroid/hardware/biometrics/BiometricPrompt$AuthenticationResult;)V:GetOnAuthenticationSucceeded_Landroid_hardware_biometrics_BiometricPrompt_AuthenticationResult_Handler" jni_signature="(Landroid/hardware/biometrics/BiometricPrompt$AuthenticationResult;)V" params="android.hardware.biometrics.BiometricPrompt.AuthenticationResult p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+        <method name="onAuthenticationFailed" method="n_onAuthenticationFailed:()V:GetOnAuthenticationFailedHandler" jni_signature="()V" retval="void" is_dynamically_registered="True" />
+      </methods>
+    </type>
+    <type name="NotificationReceiver" package="crc644f03fb5b10884187" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="android.content.BroadcastReceiver" partial_assembly_qualified_name="TaskManager.Platforms.Android.Services.NotificationReceiver, TaskManager">
+      <constructors>
+        <constructor name="NotificationReceiver" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="onReceive" method="n_onReceive:(Landroid/content/Context;Landroid/content/Intent;)V:GetOnReceive_Landroid_content_Context_Landroid_content_Intent_Handler" jni_signature="(Landroid/content/Context;Landroid/content/Intent;)V" params="android.content.Context p0, android.content.Intent p1" retval="void" is_dynamically_registered="True" super_call="p0, p1" activate_call="p0, p1" />
+      </methods>
+    </type>
+  </jcw-types>
+  <acw-types partial-assembly-name="TaskManager" module-name="TaskManager.dll">
+    <type assembly-qualified-name="TaskManager.MainActivity, TaskManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="taskmanager.MainActivity" java-key="crc64addee25fb5c22997.MainActivity" managed-key="TaskManager.MainActivity" partial-assembly-qualified-name="TaskManager.MainActivity, TaskManager" />
+    <type assembly-qualified-name="TaskManager.MainApplication, TaskManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="taskmanager.MainApplication" java-key="crc64addee25fb5c22997.MainApplication" managed-key="TaskManager.MainApplication" partial-assembly-qualified-name="TaskManager.MainApplication, TaskManager" />
+    <type assembly-qualified-name="TaskManager.Platforms.Android.Services.BiometricService+CancelClickListener, TaskManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="taskmanager.platforms.android.services.BiometricService_CancelClickListener" java-key="crc644f03fb5b10884187.BiometricService_CancelClickListener" managed-key="TaskManager.Platforms.Android.Services.BiometricService.CancelClickListener" partial-assembly-qualified-name="TaskManager.Platforms.Android.Services.BiometricService+CancelClickListener, TaskManager" />
+    <type assembly-qualified-name="TaskManager.Platforms.Android.Services.BiometricService+BiometricAuthCallback, TaskManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="taskmanager.platforms.android.services.BiometricService_BiometricAuthCallback" java-key="crc644f03fb5b10884187.BiometricService_BiometricAuthCallback" managed-key="TaskManager.Platforms.Android.Services.BiometricService.BiometricAuthCallback" partial-assembly-qualified-name="TaskManager.Platforms.Android.Services.BiometricService+BiometricAuthCallback, TaskManager" />
+    <type assembly-qualified-name="TaskManager.Platforms.Android.Services.NotificationReceiver, TaskManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="taskmanager.platforms.android.services.NotificationReceiver" java-key="crc644f03fb5b10884187.NotificationReceiver" managed-key="TaskManager.Platforms.Android.Services.NotificationReceiver" partial-assembly-qualified-name="TaskManager.Platforms.Android.Services.NotificationReceiver, TaskManager" />
+  </acw-types>
+</api>
